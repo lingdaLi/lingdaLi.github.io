@@ -3,7 +3,7 @@
 title: Clean portfolio theme for Jekyll powered by Bootstrap 4.
 email: your-email@domain.com
 brand: Lingda Li
-headline: 你走后我又遇到了很多个雨天，却再也没有勇气冒雨去见你一面
+headline: I’ve always thought that one quality of a hero is that they live the world the way it should be instead of the way it is
 description: > # this means to ignore newlines until "baseurl:"
   New Site
 baseurl: "" # the subpath of your site, e.g. /blog

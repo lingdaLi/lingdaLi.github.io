@@ -1,3 +1,85 @@
 ---
-layout: default
+layout: null
 ---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.brand | escape }}</title>
+  <meta name="description" content="{{ site.headline | escape }}">
+  <style>
+    body {
+      margin: 0;
+      color: #fffaf0;
+      background: #101717;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main {
+      box-sizing: border-box;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding: 3rem 8vw;
+      background:
+        linear-gradient(90deg, #040d12ed, #071015b8 35%, transparent 72%),
+        url("web-dist/images/brooklyn-nyc.jpg") 35% center / cover;
+    }
+    .avatar {
+      width: clamp(84px, 8vw, 120px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 2px solid #fff6ddbf;
+    }
+    .avatar img {
+      display: block;
+      width: 241.33%;
+      height: auto;
+      transform: translate(-41%, -33%);
+    }
+    h1 {
+      font-size: clamp(3.5rem, 6.6vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      margin: .25em 0 0;
+    }
+    p {
+      max-width: min(34vw, 19em);
+      font-size: clamp(1.25rem, 1.8vw, 2rem);
+      line-height: 1.48;
+      font-style: italic;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p::before {
+      content: "";
+      display: block;
+      width: 2.5rem;
+      height: 2px;
+      background: #eac589;
+      margin: 1.4rem 0;
+    }
+    @media (max-width: 800px), (max-aspect-ratio: 1/1) {
+      main {
+        align-content: end;
+        padding: 3rem 7vw max(7svh, 2rem);
+        background:
+          linear-gradient(transparent, #04101780 38%, #030c11f5 90%),
+          url("web-dist/images/brooklyn-nyc.jpg") 49% center / cover;
+      }
+      p { max-width: 21em; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="avatar">
+      <img src="web-dist/images/lingda.jpg" width="1086" height="724" alt="">
+    </div>
+    <h1>{{ site.brand | escape }}</h1>
+    <p>{{ site.headline | escape }}</p>
+  </main>
+</body>
+</html>
