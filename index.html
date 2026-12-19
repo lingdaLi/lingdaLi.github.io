@@ -21,11 +21,23 @@ layout: null
       min-height: 100svh;
       display: grid;
       align-content: center;
-      padding: 3rem 8vw;
+      padding: 4.5rem 8vw;
       background:
         linear-gradient(90deg, #040d12ed, #071015b8 35%, transparent 72%),
         url("web-dist/images/brooklyn-nyc.jpg") 35% center / cover;
     }
+    time {
+      position: absolute;
+      top: 1rem;
+      right: 5vw;
+      padding: .45rem .8rem;
+      background: #041017b8;
+      border-radius: 2rem;
+      font: 500 .95rem system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .08em;
+    }
+    time:empty { display: none; }
     .avatar {
       width: clamp(84px, 8vw, 120px);
       aspect-ratio: 1;
@@ -64,7 +76,7 @@ layout: null
     @media (max-width: 800px), (max-aspect-ratio: 1/1) {
       main {
         align-content: end;
-        padding: 3rem 7vw max(7svh, 2rem);
+        padding: 4.5rem 7vw max(7svh, 2rem);
         background:
           linear-gradient(transparent, #04101780 38%, #030c11f5 90%),
           url("web-dist/images/brooklyn-nyc.jpg") 49% center / cover;
@@ -74,6 +86,7 @@ layout: null
   </style>
 </head>
 <body>
+  <time aria-label="Local time"></time>
   <main>
     <div class="avatar">
       <img src="web-dist/images/lingda.jpg" width="1086" height="724" alt="">
@@ -81,5 +94,16 @@ layout: null
     <h1>{{ site.brand | escape }}</h1>
     <p>{{ site.headline | escape }}</p>
   </main>
+  <script>
+    const clock = document.querySelector('time');
+    const format = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    function updateClock() {
+      clock.textContent = format.format(new Date());
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
