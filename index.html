@@ -9,58 +9,39 @@ layout: null
   <title>{{ site.brand | escape }}</title>
   <meta name="description" content="{{ site.headline | escape }}">
   <style>
+    @font-face {
+      font-family: Caveat;
+      src: url("web-dist/fonts/caveat.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ma Shan Zheng";
+      src: url("web-dist/fonts/ma.ttf") format("truetype");
+      font-display: swap;
+    }
     body {
       margin: 0;
-      color: #fffaf0;
       background: #101717;
-      font-family: Georgia, "Times New Roman", serif;
+      color: #e2eff7;
+      font: 400 1rem Caveat, cursive;
     }
     main {
-      box-sizing: border-box;
       min-height: 100vh;
       min-height: 100dvh;
+      box-sizing: border-box;
       display: grid;
       align-content: center;
-      padding: 4.5rem 8vw;
+      padding: 3rem 8vw;
       background:
-        linear-gradient(#040d1299, transparent 9rem),
-        linear-gradient(90deg, #040d12ed, #071015b8 35%, transparent 72%),
+        linear-gradient(90deg, #060d12f2, #091117b8 36%, transparent 72%),
         url("web-dist/images/brooklyn-nyc.jpg") 35% center / cover;
     }
-    time {
-      position: absolute;
-      top: max(1.6rem, env(safe-area-inset-top));
-      right: 5vw;
-      display: flex;
-      align-items: baseline;
-      gap: .85em;
-      font: 400 clamp(16px, 1.65vw, 28px)/1.4 "SFMono-Regular", Menlo, Consolas, monospace;
-      letter-spacing: .045em;
-      text-shadow: 0 1px 5px #000, 0 0 14px #000;
-    }
-    time::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 -.42em;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #edc890);
-    }
-    #date { font-size: .85em; letter-spacing: .08em; }
-    #seconds, .sep { color: #ffda99; }
-    @media (prefers-reduced-motion: no-preference) {
-      .sep { animation: pulse 1s ease-in-out infinite alternate; }
-      @keyframes pulse { to { opacity: .48; } }
-    }
-    @media (max-width: 600px) {
-      time { right: 50%; transform: translateX(50%); white-space: nowrap; }
-    }
-    time[hidden] { display: none; }
     .avatar {
-      width: clamp(84px, 8vw, 120px);
+      width: clamp(74px, 7vw, 104px);
       aspect-ratio: 1;
       overflow: hidden;
       border-radius: 50%;
-      border: 2px solid #fff6ddbf;
+      border: 1px solid #fff6dd99;
     }
     .avatar img {
       display: block;
@@ -69,65 +50,100 @@ layout: null
       transform: translate(-41%, -33%);
     }
     h1 {
-      font-size: clamp(3.5rem, 6.6vw, 7rem);
+      font-size: clamp(3.57rem, 4.76vw, 5.712rem);
       font-weight: 400;
-      letter-spacing: -.05em;
-      margin: .25em 0 0;
+      line-height: 1.25;
+      margin: .4em 0 .1em;
+    }
+    time, #lunar {
+      color: #c6ddea;
+      line-height: 1.45;
+    }
+    time { font-size: clamp(1.333rem, 1.726vw, 1.845rem); }
+    #lunar {
+      margin-top: .25rem;
+      font-family: "Ma Shan Zheng", serif;
+      font-size: 1.1rem;
+      letter-spacing: .04em;
     }
     p {
-      max-width: min(34vw, 19em);
-      font-size: clamp(1.25rem, 1.8vw, 2rem);
-      line-height: 1.48;
-      font-style: italic;
+      margin: 1.25rem 0 0;
+      max-width: min(38vw, 24em);
+      font-size: clamp(1.357rem, 1.666vw, 1.761rem);
+      line-height: 1.45;
       text-wrap: balance;
-      margin: 0;
-    }
-    p::before {
-      content: "";
-      display: block;
-      width: 2.5rem;
-      height: 2px;
-      background: #eac589;
-      margin: 1.4rem 0;
     }
     @media (max-width: 800px), (max-aspect-ratio: 1/1) {
       main {
         align-content: end;
-        padding: 4.5rem 7vw max(7svh, 2rem);
+        padding: 3rem 7vw max(7svh, 2rem);
         background:
-        linear-gradient(#040d1299, transparent 9rem),
-          linear-gradient(transparent, #04101780 38%, #030c11f5 90%),
+          linear-gradient(transparent, #04101799 38%, #030c11f5 90%),
           url("web-dist/images/brooklyn-nyc.jpg") 49% center / cover;
       }
-      p { max-width: 21em; }
+      p { max-width: 24em; }
     }
   </style>
 </head>
 <body>
-  <time hidden>
-    <span id="date"></span>
-    <span><span id="hours"></span><span class="sep">:</span><span id="minutes"></span><span class="sep">:</span><span id="seconds"></span></span>
-  </time>
   <main>
     <div class="avatar">
       <img src="web-dist/images/lingda.jpg" width="1086" height="724" alt="">
     </div>
     <h1>{{ site.brand | escape }}</h1>
+    <time></time>
+    <div id="lunar" lang="zh-CN"></div>
     <p>{{ site.headline | escape }}</p>
   </main>
   <script>
     const clock = document.querySelector('time');
-    const pad = value => String(value).padStart(2, '0');
+    const quote = document.querySelector('p');
+    const lines = [
+      quote.textContent,
+      "Some days the best part of the walk is the long way home.",
+      "The light in the opposite window belongs to a whole other world.",
+      "There is still time to become a beginner at something.",
+      "Take a photograph of an ordinary Tuesday. You might miss it one day.",
+      "The lake keeps a little of the sky long after sunset.",
+      "A small kindness can change the way someone remembers a city.",
+      "I hope I always have a friend who calls just to say, look at the moon.",
+      "Sometimes I go outside just to hear the wind in the trees.",
+      "The first page only has to give you a reason to write the second.",
+      "A good day can start as late as four in the afternoon.",
+      "The dog knows every street by a different name.",
+      "I want to remember the sound of the kitchen when everyone was home.",
+      "Leave a little room in the day for a beautiful detour."
+    ];
+    function lunarDate(now) {
+      const fmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+      if (fmt.resolvedOptions().calendar !== 'chinese') return '';
+      const parts = Object.fromEntries(fmt.formatToParts(now).map(p => [p.type, p.value]));
+      const n = Number(parts.day);
+      if (!n || !parts.month) return '';
+      const day = n % 10 === 0 ? ['', '初十', '二十', '三十'][n / 10]
+        : ['初', '十', '廿'][Math.floor(n / 10)] + '一二三四五六七八九'[n % 10 - 1];
+      return (parts.yearName ? parts.yearName + '年' : '') + parts.month + day;
+    }
+    const pad = n => String(n).padStart(2, '0');
+    let previousDate;
     function updateClock() {
       const now = new Date();
-      const date = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join('-');
-      const parts = [now.getHours(), now.getMinutes(), now.getSeconds()].map(pad);
-      document.getElementById('date').textContent = date;
-      ['hours', 'minutes', 'seconds'].forEach((id, i) => {
-        document.getElementById(id).textContent = parts[i];
-      });
-      clock.dateTime = date + 'T' + parts.join(':');
-      clock.hidden = false;
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      const date = [y, pad(m + 1), pad(d)].join('-');
+      const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(pad).join(':');
+      clock.dateTime = date + 'T' + time;
+      clock.textContent = date + ' ' + time;
+      if (previousDate === date) return;
+      previousDate = date;
+      const days = (Date.UTC(y, m, d) - Date.UTC(2026, 11, 19)) / 86400000;
+      quote.textContent = lines[(days % lines.length + lines.length) % lines.length];
+      try {
+        document.getElementById('lunar').textContent = lunarDate(now);
+      } catch {
+        // Older browsers may lack Chinese calendar data.
+      }
     }
     updateClock();
     setInterval(updateClock, 1000);
