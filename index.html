@@ -114,17 +114,113 @@ layout: null
       "I want to remember the sound of the kitchen when everyone was home.",
       "Leave a little room in the day for a beautiful detour."
     ];
+    // Lunar years 2020–2099, generated from ICU. Each row stores the
+    // first civil day since 1970, leap month, and a bit per 30-day month.
+    const lunarYears = [
+      [18286, 4, 5422],
+      [18670, 0, 1366],
+      [19024, 0, 2741],
+      [19379, 2, 5554],
+      [19763, 0, 1746],
+      [20117, 6, 3749],
+      [20501, 0, 3877],
+      [20856, 0, 1610],
+      [21209, 5, 3223],
+      [21593, 0, 1195],
+      [21947, 0, 1371],
+      [22302, 3, 2774],
+      [22686, 0, 2921],
+      [23041, 11, 5970],
+      [23425, 0, 2898],
+      [23779, 0, 2853],
+      [24133, 6, 6731],
+      [24517, 0, 2635],
+      [24871, 0, 1195],
+      [25225, 5, 1371],
+      [25609, 0, 1453],
+      [25964, 0, 2922],
+      [26319, 2, 6994],
+      [26703, 0, 3474],
+      [27057, 7, 7461],
+      [27441, 0, 3365],
+      [27795, 0, 2645],
+      [28149, 5, 5293],
+      [28533, 0, 1206],
+      [28887, 0, 1461],
+      [29242, 3, 3498],
+      [29626, 0, 3785],
+      [29981, 8, 7826],
+      [30365, 0, 3730],
+      [30719, 0, 3366],
+      [31073, 6, 2646],
+      [31456, 0, 2647],
+      [31811, 0, 1238],
+      [32165, 4, 1749],
+      [32549, 0, 1877],
+      [32904, 0, 1865],
+      [33258, 3, 3731],
+      [33642, 0, 1683],
+      [33996, 7, 5419],
+      [34380, 0, 1323],
+      [34734, 0, 2651],
+      [35089, 5, 5466],
+      [35473, 0, 1386],
+      [35827, 0, 2917],
+      [36182, 4, 5962],
+      [36566, 0, 2889],
+      [36920, 8, 6805],
+      [37304, 0, 2709],
+      [37658, 0, 1325],
+      [38012, 6, 2733],
+      [38396, 0, 2741],
+      [38751, 0, 1450],
+      [39105, 4, 2981],
+      [39489, 0, 3493],
+      [39844, 0, 3402],
+      [40198, 3, 7317],
+      [40582, 0, 3222],
+      [40936, 7, 6478],
+      [41320, 0, 1366],
+      [41674, 0, 2741],
+      [42029, 5, 5554],
+      [42413, 0, 1746],
+      [42767, 0, 3749],
+      [43122, 4, 3658],
+      [43505, 0, 1675],
+      [43859, 8, 3223],
+      [44243, 0, 1195],
+      [44597, 0, 1371],
+      [44952, 6, 2774],
+      [45336, 0, 2922],
+      [45691, 0, 1874],
+      [46045, 4, 5925],
+      [46429, 0, 2885],
+      [46783, 0, 2699],
+      [47137, 2, 5275],
+    ];
     function lunarDate(now) {
-      const fmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', {
-        year: 'numeric', month: 'long', day: 'numeric'
-      });
-      if (fmt.resolvedOptions().calendar !== 'chinese') return '';
-      const parts = Object.fromEntries(fmt.formatToParts(now).map(p => [p.type, p.value]));
-      const n = Number(parts.day);
-      if (!n || !parts.month) return '';
-      const day = n % 10 === 0 ? ['', '初十', '二十', '三十'][n / 10]
-        : ['初', '十', '廿'][Math.floor(n / 10)] + '一二三四五六七八九'[n % 10 - 1];
-      return (parts.yearName ? parts.yearName + '年' : '') + parts.month + day;
+      const civilDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+      let year = now.getFullYear();
+      if (year === 2100 || (lunarYears[year - 2020] && civilDay < lunarYears[year - 2020][0])) year--;
+      const row = lunarYears[year - 2020];
+      if (row && civilDay >= row[0]) {
+        const [start, leap, longMonths] = row;
+        let offset = civilDay - start;
+        for (let i = 0; i < (leap ? 13 : 12); i++) {
+          const length = 29 + ((longMonths >> i) & 1);
+          if (offset < length) {
+            const month = i - (leap && i >= leap ? 1 : 0);
+            const n = offset + 1;
+            const day = n % 10 === 0 ? ['', '初十', '二十', '三十'][n / 10]
+              : ['初', '十', '廿'][Math.floor(n / 10)] + '一二三四五六七八九'[n % 10 - 1];
+            return '甲乙丙丁戊己庚辛壬癸'[(year - 4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year - 4) % 12]
+              + '年' + (leap && i === leap ? '闰' : '')
+              + '正 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ')[month] + '月' + day;
+          }
+          offset -= length;
+        }
+      }
+      return now.toLocaleDateString('zh-CN-u-ca-chinese', { dateStyle: 'long' });
     }
     const pad = n => String(n).padStart(2, '0');
     let previousDate;
