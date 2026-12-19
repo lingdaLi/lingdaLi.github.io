@@ -18,26 +18,43 @@ layout: null
     main {
       box-sizing: border-box;
       min-height: 100vh;
-      min-height: 100svh;
+      min-height: 100dvh;
       display: grid;
       align-content: center;
       padding: 4.5rem 8vw;
       background:
+        linear-gradient(#040d1299, transparent 9rem),
         linear-gradient(90deg, #040d12ed, #071015b8 35%, transparent 72%),
         url("web-dist/images/brooklyn-nyc.jpg") 35% center / cover;
     }
     time {
       position: absolute;
-      top: 1rem;
+      top: max(1.6rem, env(safe-area-inset-top));
       right: 5vw;
-      padding: .45rem .8rem;
-      background: #041017b8;
-      border-radius: 2rem;
-      font: 500 .95rem system-ui, sans-serif;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: .08em;
+      display: flex;
+      align-items: baseline;
+      gap: .85em;
+      font: 400 clamp(16px, 1.65vw, 28px)/1.4 "SFMono-Regular", Menlo, Consolas, monospace;
+      letter-spacing: .045em;
+      text-shadow: 0 1px 5px #000, 0 0 14px #000;
     }
-    time:empty { display: none; }
+    time::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -.42em;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #edc890);
+    }
+    #date { font-size: .85em; letter-spacing: .08em; }
+    #seconds, .sep { color: #ffda99; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sep { animation: pulse 1s ease-in-out infinite alternate; }
+      @keyframes pulse { to { opacity: .48; } }
+    }
+    @media (max-width: 600px) {
+      time { right: 50%; transform: translateX(50%); white-space: nowrap; }
+    }
+    time[hidden] { display: none; }
     .avatar {
       width: clamp(84px, 8vw, 120px);
       aspect-ratio: 1;
@@ -78,6 +95,7 @@ layout: null
         align-content: end;
         padding: 4.5rem 7vw max(7svh, 2rem);
         background:
+        linear-gradient(#040d1299, transparent 9rem),
           linear-gradient(transparent, #04101780 38%, #030c11f5 90%),
           url("web-dist/images/brooklyn-nyc.jpg") 49% center / cover;
       }
@@ -86,7 +104,10 @@ layout: null
   </style>
 </head>
 <body>
-  <time aria-label="Local time"></time>
+  <time hidden>
+    <span id="date"></span>
+    <span><span id="hours"></span><span class="sep">:</span><span id="minutes"></span><span class="sep">:</span><span id="seconds"></span></span>
+  </time>
   <main>
     <div class="avatar">
       <img src="web-dist/images/lingda.jpg" width="1086" height="724" alt="">
@@ -96,11 +117,17 @@ layout: null
   </main>
   <script>
     const clock = document.querySelector('time');
-    const format = new Intl.DateTimeFormat('en-GB', {
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
-    });
+    const pad = value => String(value).padStart(2, '0');
     function updateClock() {
-      clock.textContent = format.format(new Date());
+      const now = new Date();
+      const date = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join('-');
+      const parts = [now.getHours(), now.getMinutes(), now.getSeconds()].map(pad);
+      document.getElementById('date').textContent = date;
+      ['hours', 'minutes', 'seconds'].forEach((id, i) => {
+        document.getElementById(id).textContent = parts[i];
+      });
+      clock.dateTime = date + 'T' + parts.join(':');
+      clock.hidden = false;
     }
     updateClock();
     setInterval(updateClock, 1000);
