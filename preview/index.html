@@ -1,0 +1,418 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Somewhere in Time · {{ site.brand | escape }}</title>
+  <meta name="description" content="{{ site.headline | escape }}">
+  <style>
+    @font-face {
+      font-family: Caveat;
+      src: url("../web-dist/fonts/caveat.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ma Shan Zheng";
+      src: url("../web-dist/fonts/ma.ttf") format("truetype");
+      font-display: swap;
+    }
+    body {
+      margin: 0;
+      background: #101717;
+      color: #e2eff7;
+      font: 400 1rem Caveat, cursive;
+    }
+    main {
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      display: grid;
+      align-content: center;
+      padding: 6rem 8vw;
+      background:
+        linear-gradient(90deg, #060d12f2, #091117b8 36%, transparent 72%),
+        url("../web-dist/images/brooklyn-nyc.jpg") 35% center / cover;
+    }
+    .avatar {
+      width: clamp(74px, 7vw, 104px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 1px solid #fff6dd99;
+    }
+    .avatar img {
+      display: block;
+      width: 241.33%;
+      height: auto;
+      transform: translate(-41%, -33%);
+    }
+    h1 {
+      font-size: clamp(3.57rem, 4.76vw, 5.712rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin: .4em 0 .1em;
+    }
+    time, #lunar {
+      color: #c6ddea;
+      line-height: 1.45;
+    }
+    time { font-size: clamp(1.333rem, 1.726vw, 1.845rem); }
+    #lunar {
+      margin-top: .25rem;
+      font-family: "Ma Shan Zheng", serif;
+      font-size: 1.1rem;
+      letter-spacing: .04em;
+    }
+    p {
+      margin: 1.25rem 0 0;
+      max-width: min(38vw, 24em);
+      font-size: clamp(1.357rem, 1.666vw, 1.761rem);
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+    @media (max-width: 800px), (max-aspect-ratio: 1/1) {
+      main {
+        align-content: end;
+        padding: 6rem 7vw max(7svh, 2rem);
+        background:
+          linear-gradient(transparent, #04101799 38%, #030c11f5 90%),
+          url("../web-dist/images/brooklyn-nyc.jpg") 49% center / cover;
+      }
+      p { max-width: 24em; }
+    }
+    main > * { position: relative; }
+    #rain { position: fixed; inset: 0; pointer-events: none; }
+    header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: 1rem 5vw;
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      text-shadow: 0 1px 6px #000;
+      background: linear-gradient(#04101799, transparent);
+    }
+    header span { margin-right: auto; }
+    button {
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-shadow: inherit;
+      border: 0;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 0;
+    }
+    button:hover { color: white; text-decoration: underline; }
+    #weather { width: 44px; display: grid; place-items: center; }
+    #weather[aria-pressed="false"] .drops { visibility: hidden; }
+    dialog {
+      background: #0c181f;
+      color: inherit;
+      padding: 0;
+      width: min(92vw, 42rem);
+      border: 1px solid #c6ddea44;
+      border-radius: 12px;
+      max-height: 88dvh;
+    }
+    dialog::backdrop { background: #02090ed9; }
+    dialog form { display: flex; align-items: center; justify-content: space-between; margin: 1rem 5%; }
+    dialog button { width: 44px; font: 1.6rem system-ui; }
+    h2 { margin: 0; font: 2.3rem Caveat, cursive; }
+    figure { margin: 0 5% 1.5rem; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { margin-top: .6rem; font-size: 1.55rem; }
+    @media (max-width: 360px) { header { gap: .2rem; font-size: 1.12rem; } }
+    details { position: relative; }
+    summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::before { content:""; width:23px; height:2px; background:currentColor; box-shadow:0 7px, 0 -7px; }
+    details[open] summary::before { content:"×"; background:none; box-shadow:none; height:auto; font:28px system-ui; }
+    nav { position:absolute; top:100%; right:0; padding:.5rem 1rem; min-width:9rem; border:1px solid #c6ddea44; border-radius:12px; background:#09151def; }
+    nav button { display:block; width:100%; text-align:left; font-size:1.6rem; }
+    nav button + button { border-top:1px solid #c6ddea33; }
+    #articles section { margin:0 5% 2rem; font-size:1.5rem; color:#c6ddea; }
+    #articles a { display:block; color:inherit; padding:.6rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <span>Somewhere in Time</span>
+    <button id="weather" aria-label="Rain" aria-pressed="false" title="Toggle rain">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 15a4 4 0 0 1 .2-8A6 6 0 0 1 17 8a3.6 3.6 0 1 1 1.5 7"/>
+        <path class="drops" d="M9 13l-2 5m6-4-3 7m7-8-2 5"/>
+      </svg>
+    </button>
+    <details>
+      <summary aria-label="Menu"></summary>
+      <nav>
+        <button data-panel="moments" aria-haspopup="dialog">Moments</button>
+        <button data-panel="articles" aria-haspopup="dialog">Articles</button>
+      </nav>
+    </details>
+  </header>
+  <main>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="avatar">
+      <img src="../web-dist/images/lingda.jpg" width="1086" height="724" alt="">
+    </div>
+    <h1>{{ site.brand | escape }}</h1>
+    <time></time>
+    <div id="lunar" lang="zh-CN"></div>
+    <p>{{ site.headline | escape }}</p>
+  </main>
+  <dialog id="moments" aria-labelledby="momentTitle">
+    <form method="dialog">
+      <h2 id="momentTitle">Moments</h2>
+      <button aria-label="Close">×</button>
+    </form>
+    <!-- Add one figure per moment, newest first. -->
+    <figure>
+      <img src="../web-dist/images/lingda.jpg" width="1086" height="724" alt="A person and a small dog on a rock beside a lake">
+      <figcaption>Two by the lake.</figcaption>
+    </figure>
+  </dialog>
+  <dialog id="articles" aria-labelledby="articleTitle">
+    <form method="dialog">
+      <h2 id="articleTitle">Articles</h2>
+      <button aria-label="Close">×</button>
+    </form>
+    <section>
+      {% for post in site.posts %}
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      {% else %}
+        No articles yet.
+      {% endfor %}
+    </section>
+  </dialog>
+  <script>
+    const menu = document.querySelector('details');
+    document.addEventListener('click', e => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') menu.open = false;
+    });
+    for (const button of menu.querySelectorAll('button')) {
+      const panel = document.getElementById(button.dataset.panel);
+      button.onclick = () => {
+        menu.open = false;
+        panel.showModal();
+        syncRain();
+      };
+      panel.onclose = () => {
+        menu.querySelector('summary').focus();
+        syncRain();
+      };
+    }
+    const rain = document.getElementById('rain');
+    const pen = rain.getContext('2d');
+    const weather = document.getElementById('weather');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let enabled = !motion.matches;
+    let drops, frame, last;
+    function resizeRain() {
+      rain.width = innerWidth;
+      rain.height = innerHeight;
+      drops = Array.from({length: Math.min(360, Math.ceil(innerWidth * innerHeight / 5500))}, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight, depth: Math.random()
+      }));
+    }
+    function drawRain(now) {
+      const dt = Math.min((now - last) / 1000, .05);
+      last = now;
+      pen.clearRect(0, 0, rain.width, rain.height);
+      pen.strokeStyle = '#d7edff';
+      for (const d of drops) {
+        const speed = 280 + 430 * d.depth;
+        const length = speed * .022;
+        d.y += speed * dt;
+        d.x -= speed * dt * .16;
+        if (d.y > rain.height + length) {
+          d.y = -length;
+          d.x = Math.random() * rain.width;
+        }
+        if (d.x < 0) d.x += rain.width;
+        pen.globalAlpha = .09 + .21 * d.depth;
+        pen.lineWidth = .5 + d.depth * .6;
+        pen.beginPath();
+        pen.moveTo(d.x, d.y);
+        pen.lineTo(d.x + length * .16, d.y - length);
+        pen.stroke();
+      }
+      frame = requestAnimationFrame(drawRain);
+    }
+    function syncRain() {
+      cancelAnimationFrame(frame);
+      weather.setAttribute('aria-pressed', String(enabled));
+      rain.hidden = !enabled;
+      if (enabled && !document.hidden && !document.querySelector('dialog[open]')) {
+        last = performance.now();
+        frame = requestAnimationFrame(drawRain);
+      }
+    }
+    weather.onclick = () => { enabled = !enabled; syncRain(); };
+    motion.onchange = () => { enabled = !motion.matches; syncRain(); };
+    document.addEventListener('visibilitychange', syncRain);
+    window.addEventListener('resize', resizeRain);
+    resizeRain();
+    syncRain();
+  </script>
+  <script>
+    const clock = document.querySelector('time');
+    const quote = document.querySelector('p');
+    const lines = [
+      quote.textContent,
+      "Some days the best part of the walk is the long way home.",
+      "The light in the opposite window belongs to a whole other world.",
+      "There is still time to become a beginner at something.",
+      "Take a photograph of an ordinary Tuesday. You might miss it one day.",
+      "The lake keeps a little of the sky long after sunset.",
+      "A small kindness can change the way someone remembers a city.",
+      "I hope I always have a friend who calls just to say, look at the moon.",
+      "Sometimes I go outside just to hear the wind in the trees.",
+      "The first page only has to give you a reason to write the second.",
+      "A good day can start as late as four in the afternoon.",
+      "The dog knows every street by a different name.",
+      "I want to remember the sound of the kitchen when everyone was home.",
+      "Leave a little room in the day for a beautiful detour."
+    ];
+    // Lunar years 2020–2099, generated from ICU. Each row stores the
+    // first civil day since 1970, leap month, and a bit per 30-day month.
+    const lunarYears = [
+      [18286, 4, 5422],
+      [18670, 0, 1366],
+      [19024, 0, 2741],
+      [19379, 2, 5554],
+      [19763, 0, 1746],
+      [20117, 6, 3749],
+      [20501, 0, 3877],
+      [20856, 0, 1610],
+      [21209, 5, 3223],
+      [21593, 0, 1195],
+      [21947, 0, 1371],
+      [22302, 3, 2774],
+      [22686, 0, 2921],
+      [23041, 11, 5970],
+      [23425, 0, 2898],
+      [23779, 0, 2853],
+      [24133, 6, 6731],
+      [24517, 0, 2635],
+      [24871, 0, 1195],
+      [25225, 5, 1371],
+      [25609, 0, 1453],
+      [25964, 0, 2922],
+      [26319, 2, 6994],
+      [26703, 0, 3474],
+      [27057, 7, 7461],
+      [27441, 0, 3365],
+      [27795, 0, 2645],
+      [28149, 5, 5293],
+      [28533, 0, 1206],
+      [28887, 0, 1461],
+      [29242, 3, 3498],
+      [29626, 0, 3785],
+      [29981, 8, 7826],
+      [30365, 0, 3730],
+      [30719, 0, 3366],
+      [31073, 6, 2646],
+      [31456, 0, 2647],
+      [31811, 0, 1238],
+      [32165, 4, 1749],
+      [32549, 0, 1877],
+      [32904, 0, 1865],
+      [33258, 3, 3731],
+      [33642, 0, 1683],
+      [33996, 7, 5419],
+      [34380, 0, 1323],
+      [34734, 0, 2651],
+      [35089, 5, 5466],
+      [35473, 0, 1386],
+      [35827, 0, 2917],
+      [36182, 4, 5962],
+      [36566, 0, 2889],
+      [36920, 8, 6805],
+      [37304, 0, 2709],
+      [37658, 0, 1325],
+      [38012, 6, 2733],
+      [38396, 0, 2741],
+      [38751, 0, 1450],
+      [39105, 4, 2981],
+      [39489, 0, 3493],
+      [39844, 0, 3402],
+      [40198, 3, 7317],
+      [40582, 0, 3222],
+      [40936, 7, 6478],
+      [41320, 0, 1366],
+      [41674, 0, 2741],
+      [42029, 5, 5554],
+      [42413, 0, 1746],
+      [42767, 0, 3749],
+      [43122, 4, 3658],
+      [43505, 0, 1675],
+      [43859, 8, 3223],
+      [44243, 0, 1195],
+      [44597, 0, 1371],
+      [44952, 6, 2774],
+      [45336, 0, 2922],
+      [45691, 0, 1874],
+      [46045, 4, 5925],
+      [46429, 0, 2885],
+      [46783, 0, 2699],
+      [47137, 2, 5275],
+    ];
+    function lunarDate(now) {
+      const civilDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+      let year = now.getFullYear();
+      if (year === 2100 || (lunarYears[year - 2020] && civilDay < lunarYears[year - 2020][0])) year--;
+      const row = lunarYears[year - 2020];
+      if (row && civilDay >= row[0]) {
+        const [start, leap, longMonths] = row;
+        let offset = civilDay - start;
+        for (let i = 0; i < (leap ? 13 : 12); i++) {
+          const length = 29 + ((longMonths >> i) & 1);
+          if (offset < length) {
+            const month = i - (leap && i >= leap ? 1 : 0);
+            const n = offset + 1;
+            const day = n % 10 === 0 ? ['', '初十', '二十', '三十'][n / 10]
+              : ['初', '十', '廿'][Math.floor(n / 10)] + '一二三四五六七八九'[n % 10 - 1];
+            return '甲乙丙丁戊己庚辛壬癸'[(year - 4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year - 4) % 12]
+              + '年' + (leap && i === leap ? '闰' : '')
+              + '正 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ')[month] + '月' + day;
+          }
+          offset -= length;
+        }
+      }
+      return now.toLocaleDateString('zh-CN-u-ca-chinese', { dateStyle: 'long' });
+    }
+    const pad = n => String(n).padStart(2, '0');
+    let previousDate;
+    function updateClock() {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      const date = [y, pad(m + 1), pad(d)].join('-');
+      const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(pad).join(':');
+      clock.dateTime = date + 'T' + time;
+      clock.textContent = date + ' ' + time;
+      if (previousDate === date) return;
+      previousDate = date;
+      const days = (Date.UTC(y, m, d) - Date.UTC(2026, 11, 19)) / 86400000;
+      quote.textContent = lines[(days % lines.length + lines.length) % lines.length];
+      try {
+        document.getElementById('lunar').textContent = lunarDate(now);
+      } catch {
+        // Older browsers may lack Chinese calendar data.
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
