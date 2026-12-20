@@ -9,7 +9,6 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Somewhere in Time · {{ site.brand | escape }}</title>
   <meta name="description" content="{{ site.headline | escape }}">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap">
   <style>
     @font-face {
       font-family: Caveat;
@@ -64,7 +63,7 @@ layout: null
     time { font-size: clamp(1.333rem, 1.726vw, 1.845rem); }
     #lunar {
       margin-top: .25rem;
-      font-family: "Lunar", "Ma Shan Zheng", cursive;
+      font-family: "Lunar", serif;
       font-size: 1.1rem;
       letter-spacing: .04em;
     }
@@ -140,12 +139,6 @@ layout: null
     nav button + button { border-top:1px solid #c6ddea33; }
     #articles section { margin:0 5% 2rem; font-size:1.5rem; color:#c6ddea; }
     #articles a { display:block; color:inherit; padding:.6rem 0; }
-    nav button, dialog h2, #articles section {
-      font-family: Caveat, "Ma Shan Zheng", cursive;
-      letter-spacing: .04em;
-    }
-    nav button, #articles section { font-size: 1.25rem; }
-    dialog h2 { font-size: 1.8rem; }
   </style>
 </head>
 <body>
@@ -157,11 +150,11 @@ layout: null
         <path class="drops" d="M9 13l-2 5m6-4-3 7m7-8-2 5"/>
       </svg>
     </button>
-    <details lang="zh-CN">
-      <summary aria-label="菜单"></summary>
+    <details>
+      <summary aria-label="Menu"></summary>
       <nav>
-        <button data-panel="moments" aria-haspopup="dialog">随拍</button>
-        <button data-panel="articles" aria-haspopup="dialog">文章</button>
+        <button data-panel="moments" aria-haspopup="dialog">Moments</button>
+        <button data-panel="articles" aria-haspopup="dialog">Articles</button>
       </nav>
     </details>
   </header>
@@ -175,10 +168,10 @@ layout: null
     <div id="lunar" lang="zh-CN"></div>
     <p>{{ site.headline | escape }}</p>
   </main>
-  <dialog lang="zh-CN" id="moments" aria-labelledby="momentTitle">
+  <dialog id="moments" aria-labelledby="momentTitle">
     <form method="dialog">
-      <h2 id="momentTitle">随拍</h2>
-      <button aria-label="关闭">×</button>
+      <h2 id="momentTitle">Moments</h2>
+      <button aria-label="Close">×</button>
     </form>
     <!-- Add one figure per moment, newest first. -->
     <figure>
@@ -186,16 +179,16 @@ layout: null
       <figcaption>Two by the lake.</figcaption>
     </figure>
   </dialog>
-  <dialog lang="zh-CN" id="articles" aria-labelledby="articleTitle">
+  <dialog id="articles" aria-labelledby="articleTitle">
     <form method="dialog">
-      <h2 id="articleTitle">文章</h2>
-      <button aria-label="关闭">×</button>
+      <h2 id="articleTitle">Articles</h2>
+      <button aria-label="Close">×</button>
     </form>
     <section>
       {% for post in site.posts %}
         <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       {% else %}
-        还没有文章。
+        No articles yet.
       {% endfor %}
     </section>
   </dialog>
