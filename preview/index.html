@@ -139,6 +139,12 @@ layout: null
     nav button + button { border-top:1px solid #c6ddea33; }
     #articles section { margin:0 5% 2rem; font-size:1.5rem; color:#c6ddea; }
     #articles a { display:block; color:inherit; padding:.6rem 0; }
+    nav button, dialog h2, #articles section {
+      font-family: "Kaiti SC", KaiTi, "Songti SC", serif;
+      letter-spacing: .08em;
+    }
+    nav button, #articles section { font-size: 1.15rem; }
+    dialog h2 { font-size: 1.55rem; }
   </style>
 </head>
 <body>
@@ -150,11 +156,11 @@ layout: null
         <path class="drops" d="M9 13l-2 5m6-4-3 7m7-8-2 5"/>
       </svg>
     </button>
-    <details>
-      <summary aria-label="Menu"></summary>
+    <details lang="zh-CN">
+      <summary aria-label="菜单"></summary>
       <nav>
-        <button data-panel="moments" aria-haspopup="dialog">Moments</button>
-        <button data-panel="articles" aria-haspopup="dialog">Articles</button>
+        <button data-panel="moments" aria-haspopup="dialog">随拍</button>
+        <button data-panel="articles" aria-haspopup="dialog">文章</button>
       </nav>
     </details>
   </header>
@@ -168,10 +174,10 @@ layout: null
     <div id="lunar" lang="zh-CN"></div>
     <p>{{ site.headline | escape }}</p>
   </main>
-  <dialog id="moments" aria-labelledby="momentTitle">
+  <dialog lang="zh-CN" id="moments" aria-labelledby="momentTitle">
     <form method="dialog">
-      <h2 id="momentTitle">Moments</h2>
-      <button aria-label="Close">×</button>
+      <h2 id="momentTitle">随拍</h2>
+      <button aria-label="关闭">×</button>
     </form>
     <!-- Add one figure per moment, newest first. -->
     <figure>
@@ -179,16 +185,16 @@ layout: null
       <figcaption>Two by the lake.</figcaption>
     </figure>
   </dialog>
-  <dialog id="articles" aria-labelledby="articleTitle">
+  <dialog lang="zh-CN" id="articles" aria-labelledby="articleTitle">
     <form method="dialog">
-      <h2 id="articleTitle">Articles</h2>
-      <button aria-label="Close">×</button>
+      <h2 id="articleTitle">文章</h2>
+      <button aria-label="关闭">×</button>
     </form>
     <section>
       {% for post in site.posts %}
         <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       {% else %}
-        No articles yet.
+        还没有文章。
       {% endfor %}
     </section>
   </dialog>
