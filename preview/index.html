@@ -9,6 +9,7 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Somewhere in Time · {{ site.brand | escape }}</title>
   <meta name="description" content="{{ site.headline | escape }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap">
   <style>
     @font-face {
       font-family: Caveat;
@@ -16,7 +17,7 @@ layout: null
       font-display: swap;
     }
     @font-face {
-      font-family: "Ma Shan Zheng";
+      font-family: "Lunar";
       src: url("../web-dist/fonts/ma.ttf") format("truetype");
       font-display: swap;
     }
@@ -63,7 +64,7 @@ layout: null
     time { font-size: clamp(1.333rem, 1.726vw, 1.845rem); }
     #lunar {
       margin-top: .25rem;
-      font-family: "Ma Shan Zheng", serif;
+      font-family: "Lunar", "Ma Shan Zheng", cursive;
       font-size: 1.1rem;
       letter-spacing: .04em;
     }
@@ -127,7 +128,7 @@ layout: null
     h2 { margin: 0; font: 2.3rem Caveat, cursive; }
     figure { margin: 0 5% 1.5rem; }
     figure img { width: 100%; height: auto; display: block; }
-    figcaption { margin-top: .6rem; font-size: 1.55rem; }
+    figcaption { margin-top: .6rem; font-size: 1.8rem; }
     @media (max-width: 360px) { header { gap: .2rem; font-size: 1.12rem; } }
     details { position: relative; }
     summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; }
@@ -140,11 +141,11 @@ layout: null
     #articles section { margin:0 5% 2rem; font-size:1.5rem; color:#c6ddea; }
     #articles a { display:block; color:inherit; padding:.6rem 0; }
     nav button, dialog h2, #articles section {
-      font-family: "Kaiti SC", KaiTi, "Songti SC", serif;
-      letter-spacing: .08em;
+      font-family: Caveat, "Ma Shan Zheng", cursive;
+      letter-spacing: .04em;
     }
-    nav button, #articles section { font-size: 1.15rem; }
-    dialog h2 { font-size: 1.55rem; }
+    nav button, #articles section { font-size: 1.25rem; }
+    dialog h2 { font-size: 1.8rem; }
   </style>
 </head>
 <body>
